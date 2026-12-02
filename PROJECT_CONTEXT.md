@@ -166,7 +166,7 @@ python infra/squash/seed_campaign.py
 | Stack | Conteneurs | Ports | Démarrage |
 |---|---|---|---|
 | Application | `myfinalproject-{db,backend,frontend}` | 5433, 8001, 5174 | `docker compose up -d --wait` |
-| Squash TM | `squash-squashtm-{db,}` | 8090 | `docker compose -f infra/squash/docker-compose.yml up -d` |
+| Squash TM | `football-qa-squash-squashtm-{db,}` | 8090 | `docker compose -f infra/squash/docker-compose.yml up -d` |
 | Tests de l'agent | `football-qa-test-{db,backend,frontend}` | 5434, 8002, 5175 | `football-qa-agents/infra/docker-compose.test.yml` |
 
 Identifiants Squash locaux : `admin` / `admin` (instance de démonstration, à
@@ -201,6 +201,7 @@ déplacer ce dossier.
 | Sujet | À savoir |
 |---|---|
 | API REST Squash | Basic refusé par défaut en v15 ; le compose local ajoute `-Dsquash.rest-api.disallow-basic-authentication=false` (usage local uniquement) |
+| Projet Compose Squash | Le compose porte `name: football-qa-squash` et des volumes figés (`squash_squashtm-db`, `squash_squashtm-logs`) : sans cela, une autre instance Squash locale partage le projet `squash`, prend le port 8090 et les deux stacks s'arrêtent mutuellement |
 | Seed Squash | Idempotent par refus : si le projet *Football QA* existe, le script s'arrête ; reset par `down --volumes` |
 | Cas de test Squash | `_type: "test-case"` avec `steps` inline ; `standard-test-case` renvoie 400 |
 | Plan de test Squash | L'itération ne reprend pas le plan de la campagne : ajout explicite par `POST /iterations/{id}/test-plan` (non documenté mais stable) |

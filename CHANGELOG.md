@@ -6,6 +6,15 @@ versionnage sémantique.
 
 ## [Non publié]
 
+### Modifié — projet Compose Squash TM isolé (02/12/2026)
+
+- `infra/squash/docker-compose.yml` déclare désormais `name: football-qa-squash`
+  et fige les volumes (`squash_squashtm-db`, `squash_squashtm-logs`). Une autre
+  instance Squash locale partageait auparavant le projet `squash`, occupait le
+  port 8090 et provoquait des arrêts mutuels ; la campagne reste intacte et les
+  commandes `up`/`down` ne touchent plus que cette stack.
+- `PROJECT_CONTEXT.md` : noms de conteneurs et piège Compose mis à jour.
+
 ### Corrigé — faux échec CI Postman dû au quota fournisseur (25/11/2026)
 
 - Le test « Match inconnu (404) » accepte désormais un `503` transitoire avec

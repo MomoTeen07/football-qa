@@ -14,6 +14,10 @@
 # n'est pas nécessaire pour exécuter les tests, seulement pour organiser la
 # campagne et sa traçabilité.
 
+# Nom de projet explicite : évite de partager le projet « squash » avec une autre
+# instance Squash locale (conflit de port 8090 et arrêts mutuels).
+name: football-qa-squash
+
 services:
   squashtm-db:
     image: postgres:17-alpine
@@ -53,5 +57,8 @@ services:
       - squashtm-logs:/opt/squash-tm/logs
 
 volumes:
+  # Noms figés : la campagne déjà chargée survit au changement de nom de projet.
   squashtm-db:
+    name: squash_squashtm-db
   squashtm-logs:
+    name: squash_squashtm-logs
