@@ -132,7 +132,7 @@ docs/       plan, cas, anomalies, traçabilité, rapports
 | Application V1 testée | `a0ea6e6` | Commit de l'application au moment de la campagne V1 |
 | `v3.0` | `3ba1ec9` | Version de code V3 |
 | `v3.1-campagne-finale` | `db1923a` | Campagne finale V3 (contenu et rapports) |
-| `v3.1.1-campagne-finale` | `main` après fusion | Clôture finale, CI verte et correctif Postman |
+| `v3.1.1-campagne-finale` | `c5549c9` | Clôture finale, CI verte et correctif Postman (tag livré ; `main` a avancé depuis) |
 
 ## Périmètre et limites
 

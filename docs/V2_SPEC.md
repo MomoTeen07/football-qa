@@ -2,9 +2,9 @@
 
 | Élément | Valeur |
 |---|---|
-| Statut | **Validée le 22/11/2026.** F2 implémentée ; F3, F4 et F1 à venir |
-| Base | `main` figé par le tag `v1.0-campagne-v1` (`eabd40f`) |
-| Branche de développement | `app/v2` |
+| Statut | **Validée le 22/11/2026, implémentée (F1 à F4) et intégrée à `main` le 24/11/2026 (PR #17).** |
+| Base de départ | `main` figé par le tag `v1.0-campagne-v1` (`eabd40f`) |
+| Branche de développement | `app/v2` (fusionnée dans `main` le 24/11/2026 via la PR #17) |
 | Objectif | Enrichir l'application support **sans invalider** la démarche QA déjà produite |
 | Dernière révision | 22/11/2026 — note de favori, rôle admin et profil écartés ; actualités (résultats + presse RMC) ajoutées |
 

@@ -80,14 +80,29 @@ def main() -> int:
     project_id = project["id"]
     print(f"Projet « {project['name']} » créé (id {project_id})")
 
-    folders: dict[str, int] = {}
-    for name in dict.fromkeys(case["folder"] for case in data["test_cases"]):
-        folder = expect(
-            "POST",
-            "/test-case-folders",
-            {"_type": "test-case-folder", "name": name, "parent": {"_type": "project", "id": project_id}},
+    folders: dict[tuple[str, ...], int] = {}
+    folder_paths = list(
+        dict.fromkeys(
+            tuple(case["folder"])[:depth]
+            for case in data["test_cases"]
+            for depth in range(1, len(case["folder"]) + 1)
         )
-        folders[name] = folder["id"]
+    )
+    for depth in range(1, max(len(path) for path in folder_paths) + 1):
+        for path in folder_paths:
+            if len(path) != depth:
+                continue
+            parent = (
+                {"_type": "project", "id": project_id}
+                if depth == 1
+                else {"_type": "test-case-folder", "id": folders[path[:-1]]}
+            )
+            folder = expect(
+                "POST",
+                "/test-case-folders",
+                {"_type": "test-case-folder", "name": path[-1], "parent": parent},
+            )
+            folders[path] = folder["id"]
     print(f"{len(folders)} dossiers de cas de test créés")
 
     requirements: dict[str, int] = {}
@@ -119,7 +134,7 @@ def main() -> int:
                 "_type": "test-case",
                 "name": case["name"],
                 "reference": case["reference"],
-                "parent": {"_type": "test-case-folder", "id": folders[case["folder"]]},
+                "parent": {"_type": "test-case-folder", "id": folders[tuple(case["folder"])]},
                 "importance": case["importance"],
                 "status": "APPROVED",
                 "prerequisite": case["prerequisite"],

@@ -10,7 +10,7 @@
 | Campagne | *Campagne finale V3 — Football QA* (réf. `CAMP-V3`) |
 | Itération | *Itération 1 — campagne finale V3* (réf. `IT-V3`) |
 | Suite | *Suite complète — 59 cas* |
-| Contenu | 25 exigences, 5 dossiers, 59 cas de test, 59 exécutions |
+| Contenu | 25 exigences, 4 dossiers racine et 4 sous-dossiers, 59 cas de test, 59 exécutions |
 | Résultat | 54 `SUCCESS`, 5 `FAILURE` (ANO-001 à ANO-005) |
 
 Squash TM est l'outil de gestion de campagne imposé par l'énoncé. Il porte la
@@ -71,7 +71,7 @@ Sortie attendue :
 
 ```text
 Projet « Football QA » créé (id 1)
-5 dossiers de cas de test créés
+8 dossiers de cas de test créés
 25 exigences créées
 59 cas de test créés et rattachés aux exigences
 Campagne « Campagne finale V3 — Football QA » créée (id 1)
@@ -102,7 +102,7 @@ standard Python 3.12.
 | Étape | Objet Squash | Contenu |
 |---|---|---|
 | 1 | Projet *Football QA* | Description de la campagne finale V3 |
-| 2 | Dossiers de cas de test | *Authentification*, *Football*, *Favoris*, *Sécurité et robustesse*, *V3 — parcours enrichis* |
+| 2 | Dossiers de cas de test | *Authentification* (11 cas), *Données et contenus football* (25 cas répartis en 4 sous-dossiers : *Équipes et compétitions* 7, *Matchs* 7, *Buteurs et passeurs* 4, *Actualités et presse* 7), *Favoris* (12 cas, `TC-FAV-01` à `TC-FAV-12`), *Sécurité et robustesse* (11 cas) — les cas V3 sont répartis par axe fonctionnel |
 | 3 | Exigences (25) | R-01 à R-25, reprises de `docs/TRACEABILITY.md`, critique `MAJOR`/`CRITICAL`, statut `APPROVED` |
 | 4 | Cas de test (59) | Repris de `docs/TEST_CASES.md` : nom, référence `TC-*`, prérequis, description (technique de conception, résultat obtenu, exigences) et **pas de test** action/résultat attendu |
 | 5 | Couvertures | Chaque cas est rattaché à ses exigences (`POST /test-cases/{id}/coverages/{versionIds}`) |
@@ -145,9 +145,13 @@ python infra/squash/build_campaign_data.py
 python infra/squash/seed_campaign.py
 ```
 
-Le script gère désormais les préfixes V2 (`SCOR`, `NEWS`, `PRESS`, `MATCH`) et
-V3 (`V3`), en plus des préfixes V1. Il échouait auparavant sur `KeyError:
-'SCOR'` après l'ajout des cas V2.
+Chaque cas porte un chemin de dossier (`folder`) ; `seed_campaign.py` crée les
+dossiers parents avant leurs sous-dossiers. Le script gère les préfixes V1 et V2
+(`SCOR`, `NEWS`, `PRESS`, `MATCH`). Les cas V3 (`V3`) sont rattachés par axe
+fonctionnel : `TC-V3-01/02/07` dans *Matchs*, `TC-V3-03/09` dans *Équipes et
+compétitions* (sous-dossiers de *Données et contenus football*) et `TC-V3-08`
+dans *Sécurité et robustesse* ; les cas favoris `TC-FAV-10/11/12` sont dans
+*Favoris*. Il échouait auparavant sur `KeyError: 'SCOR'` après l'ajout des cas V2.
 
 ## 4. Vérification de la campagne
 
