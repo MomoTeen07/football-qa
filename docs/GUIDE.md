@@ -254,10 +254,14 @@ python infra/squash/build_campaign_data.py
 python infra/squash/seed_campaign.py
 ```
 
-Le script crée le projet *Football QA*, ses **25 exigences**, ses **5 dossiers**,
-ses **59 cas de test** avec pas et couvertures, la campagne `CAMP-V3`, son
-itération, la suite complète et les **59 exécutions** (**54 `SUCCESS`**, **5
-`FAILURE`** pour ANO-001 à ANO-005). La campagne V1 (16 exigences / 36 cas) reste
+Le script crée le projet *Football QA*, ses **25 exigences**, ses **4 dossiers
+racine** (*Authentification*, *Données et contenus football* — avec ses
+sous-dossiers *Équipes et compétitions*, *Matchs*, *Buteurs et passeurs* et
+*Actualités et presse* —, *Favoris*, *Sécurité et robustesse* ; les cas V3 sont
+répartis par axe fonctionnel), ses **59 cas de test** avec pas et couvertures,
+la campagne `CAMP-V3`, son itération, la suite complète et les **59 exécutions**
+(**54 `SUCCESS`**, **5 `FAILURE`** pour ANO-001 à ANO-005). La campagne V1
+(16 exigences / 36 cas) reste
 l'historique documenté. Squash TM est un outil de gestion, pas une dépendance
 des tests : il n’est pas démarré en CI. Procédure complète et limites dans
 [`docs/SQUASH.md`](SQUASH.md).

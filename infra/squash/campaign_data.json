@@ -225,7 +225,9 @@
       "id": "TC-AUTH-01",
       "name": "TC-AUTH-01 — Inscription valide (mot de passe de 8 caractères)",
       "reference": "TC-AUTH-01",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "VL (limite basse)",
       "steps": [
         {
@@ -247,7 +249,9 @@
       "id": "TC-AUTH-02",
       "name": "TC-AUTH-02 — Inscription avec un e-mail déjà utilisé",
       "reference": "TC-AUTH-02",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -269,7 +273,9 @@
       "id": "TC-AUTH-03",
       "name": "TC-AUTH-03 — Inscription avec un e-mail invalide",
       "reference": "TC-AUTH-03",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -292,7 +298,9 @@
       "id": "TC-AUTH-04",
       "name": "TC-AUTH-04 — Mot de passe de 7 caractères",
       "reference": "TC-AUTH-04",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "VL (8 − 1)",
       "steps": [
         {
@@ -315,7 +323,9 @@
       "id": "TC-AUTH-05",
       "name": "TC-AUTH-05 — Mot de passe de 129 caractères",
       "reference": "TC-AUTH-05",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "VL (128 + 1)",
       "steps": [
         {
@@ -338,7 +348,9 @@
       "id": "TC-AUTH-06",
       "name": "TC-AUTH-06 — Nom d'un caractère",
       "reference": "TC-AUTH-06",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "VL (2 − 1)",
       "steps": [
         {
@@ -361,7 +373,9 @@
       "id": "TC-AUTH-07",
       "name": "TC-AUTH-07 — Nom de 2 caractères",
       "reference": "TC-AUTH-07",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "VL (limite basse)",
       "steps": [
         {
@@ -384,7 +398,9 @@
       "id": "TC-AUTH-08",
       "name": "TC-AUTH-08 — Nom de 101 caractères",
       "reference": "TC-AUTH-08",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "VL (100 + 1)",
       "steps": [
         {
@@ -407,7 +423,9 @@
       "id": "TC-AUTH-09",
       "name": "TC-AUTH-09 — Connexion valide",
       "reference": "TC-AUTH-09",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "PE (valide)",
       "steps": [
         {
@@ -429,7 +447,9 @@
       "id": "TC-AUTH-10",
       "name": "TC-AUTH-10 — Connexion avec un mauvais mot de passe",
       "reference": "TC-AUTH-10",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -451,7 +471,9 @@
       "id": "TC-AUTH-11",
       "name": "TC-AUTH-11 — Déconnexion",
       "reference": "TC-AUTH-11",
-      "folder": "Authentification",
+      "folder": [
+        "Authentification"
+      ],
       "technique": "—",
       "steps": [
         {
@@ -473,7 +495,10 @@
       "id": "TC-FOOT-01",
       "name": "TC-FOOT-01 — Liste des championnats",
       "reference": "TC-FOOT-01",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Équipes et compétitions"
+      ],
       "technique": "PE (valide)",
       "steps": [
         {
@@ -495,7 +520,10 @@
       "id": "TC-FOOT-02",
       "name": "TC-FOOT-02 — Classement de la Premier League",
       "reference": "TC-FOOT-02",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Équipes et compétitions"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -517,7 +545,10 @@
       "id": "TC-FOOT-03",
       "name": "TC-FOOT-03 — Calendrier dans l'onglet « Matchs »",
       "reference": "TC-FOOT-03",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Matchs"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -539,7 +570,10 @@
       "id": "TC-FOOT-04",
       "name": "TC-FOOT-04 — Fiche équipe",
       "reference": "TC-FOOT-04",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Équipes et compétitions"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -561,7 +595,10 @@
       "id": "TC-FOOT-05",
       "name": "TC-FOOT-05 — Championnat inconnu",
       "reference": "TC-FOOT-05",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Équipes et compétitions"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -583,7 +620,10 @@
       "id": "TC-FOOT-06",
       "name": "TC-FOOT-06 — Équipe inconnue",
       "reference": "TC-FOOT-06",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Équipes et compétitions"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -605,7 +645,9 @@
       "id": "TC-FAV-01",
       "name": "TC-FAV-01 — Ajout d'un favori",
       "reference": "TC-FAV-01",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "PE (valide)",
       "steps": [
         {
@@ -627,7 +669,9 @@
       "id": "TC-FAV-02",
       "name": "TC-FAV-02 — Doublon refusé",
       "reference": "TC-FAV-02",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -649,7 +693,9 @@
       "id": "TC-FAV-03",
       "name": "TC-FAV-03 — Tri de la liste",
       "reference": "TC-FAV-03",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "VL / ordre",
       "steps": [
         {
@@ -671,7 +717,9 @@
       "id": "TC-FAV-04",
       "name": "TC-FAV-04 — Suppression d'un favori",
       "reference": "TC-FAV-04",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "—",
       "steps": [
         {
@@ -693,7 +741,9 @@
       "id": "TC-FAV-05",
       "name": "TC-FAV-05 — Suppression d'un favori inexistant",
       "reference": "TC-FAV-05",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -715,7 +765,9 @@
       "id": "TC-FAV-06",
       "name": "TC-FAV-06 — Isolation entre deux comptes",
       "reference": "TC-FAV-06",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "TD",
       "steps": [
         {
@@ -737,7 +789,9 @@
       "id": "TC-FAV-07",
       "name": "TC-FAV-07 — Persistance après rechargement et redémarrage",
       "reference": "TC-FAV-07",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "—",
       "steps": [
         {
@@ -759,7 +813,9 @@
       "id": "TC-FAV-08",
       "name": "TC-FAV-08 — Nom accentué préservé",
       "reference": "TC-FAV-08",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "VL (jeu de caractères)",
       "steps": [
         {
@@ -781,7 +837,9 @@
       "id": "TC-FAV-09",
       "name": "TC-FAV-09 — Visiteur sans droit d'ajout",
       "reference": "TC-FAV-09",
-      "folder": "Favoris",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "TD",
       "steps": [
         {
@@ -803,7 +861,9 @@
       "id": "TC-SEC-01",
       "name": "TC-SEC-01 — Accès sans jeton",
       "reference": "TC-SEC-01",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "TD",
       "steps": [
         {
@@ -825,7 +885,9 @@
       "id": "TC-SEC-02",
       "name": "TC-SEC-02 — Jeton malformé",
       "reference": "TC-SEC-02",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -847,7 +909,9 @@
       "id": "TC-SEC-03",
       "name": "TC-SEC-03 — Jeton `alg: none`",
       "reference": "TC-SEC-03",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -869,7 +933,9 @@
       "id": "TC-SEC-04",
       "name": "TC-SEC-04 — Signature falsifiée",
       "reference": "TC-SEC-04",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -891,7 +957,9 @@
       "id": "TC-SEC-05",
       "name": "TC-SEC-05 — Limitation des tentatives de connexion",
       "reference": "TC-SEC-05",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "VL (12 essais)",
       "steps": [
         {
@@ -915,7 +983,9 @@
       "id": "TC-SEC-06",
       "name": "TC-SEC-06 — Identifiant d'équipe hors limites",
       "reference": "TC-SEC-06",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "VL (0, −1) et PE (texte)",
       "steps": [
         {
@@ -937,7 +1007,9 @@
       "id": "TC-SEC-07",
       "name": "TC-SEC-07 — Nom d'équipe vide ou espaces",
       "reference": "TC-SEC-07",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "VL",
       "steps": [
         {
@@ -959,7 +1031,9 @@
       "id": "TC-SEC-08",
       "name": "TC-SEC-08 — Équipe inexistante acceptée en favori",
       "reference": "TC-SEC-08",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -983,7 +1057,9 @@
       "id": "TC-SEC-09",
       "name": "TC-SEC-09 — Schéma d'URL de l'écusson",
       "reference": "TC-SEC-09",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -1007,7 +1083,9 @@
       "id": "TC-SEC-10",
       "name": "TC-SEC-10 — Santé du service avec base arrêtée",
       "reference": "TC-SEC-10",
-      "folder": "Sécurité et robustesse",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "—",
       "steps": [
         {
@@ -1031,7 +1109,10 @@
       "id": "TC-SCOR-01",
       "name": "TC-SCOR-01 — Classement des buteurs",
       "reference": "TC-SCOR-01",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Buteurs et passeurs"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1053,7 +1134,10 @@
       "id": "TC-SCOR-02",
       "name": "TC-SCOR-02 — Bascule « Buts / Passes »",
       "reference": "TC-SCOR-02",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Buteurs et passeurs"
+      ],
       "technique": "TD",
       "steps": [
         {
@@ -1075,7 +1159,10 @@
       "id": "TC-SCOR-03",
       "name": "TC-SCOR-03 — Bornes des paramètres",
       "reference": "TC-SCOR-03",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Buteurs et passeurs"
+      ],
       "technique": "VL (0, 51) et PE (invalide)",
       "steps": [
         {
@@ -1097,7 +1184,10 @@
       "id": "TC-SCOR-04",
       "name": "TC-SCOR-04 — Donnée absente et championnat inconnu",
       "reference": "TC-SCOR-04",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Buteurs et passeurs"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -1119,7 +1209,10 @@
       "id": "TC-NEWS-01",
       "name": "TC-NEWS-01 — Fil de résultats à l'accueil",
       "reference": "TC-NEWS-01",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Actualités et presse"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1141,7 +1234,10 @@
       "id": "TC-NEWS-02",
       "name": "TC-NEWS-02 — Trois branches de formulation",
       "reference": "TC-NEWS-02",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Actualités et presse"
+      ],
       "technique": "TD",
       "steps": [
         {
@@ -1163,7 +1259,10 @@
       "id": "TC-NEWS-03",
       "name": "TC-NEWS-03 — Bornes de la fenêtre",
       "reference": "TC-NEWS-03",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Actualités et presse"
+      ],
       "technique": "VL (0, 11) et PE (texte)",
       "steps": [
         {
@@ -1185,7 +1284,10 @@
       "id": "TC-NEWS-04",
       "name": "TC-NEWS-04 — Compétitions non supportées",
       "reference": "TC-NEWS-04",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Actualités et presse"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -1207,7 +1309,10 @@
       "id": "TC-PRESS-01",
       "name": "TC-PRESS-01 — Bloc presse et attribution",
       "reference": "TC-PRESS-01",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Actualités et presse"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1229,7 +1334,10 @@
       "id": "TC-PRESS-02",
       "name": "TC-PRESS-02 — Dégradation gracieuse",
       "reference": "TC-PRESS-02",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Actualités et presse"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -1251,7 +1359,10 @@
       "id": "TC-PRESS-03",
       "name": "TC-PRESS-03 — Nettoyage et bornes",
       "reference": "TC-PRESS-03",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Actualités et presse"
+      ],
       "technique": "VL et PE",
       "steps": [
         {
@@ -1273,7 +1384,10 @@
       "id": "TC-MATCH-01",
       "name": "TC-MATCH-01 — Détail d'un match",
       "reference": "TC-MATCH-01",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Matchs"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1295,7 +1409,10 @@
       "id": "TC-MATCH-02",
       "name": "TC-MATCH-02 — Identifiant inconnu",
       "reference": "TC-MATCH-02",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Matchs"
+      ],
       "technique": "PE (invalide)",
       "steps": [
         {
@@ -1317,7 +1434,10 @@
       "id": "TC-MATCH-03",
       "name": "TC-MATCH-03 — Identifiant non numérique",
       "reference": "TC-MATCH-03",
-      "folder": "Football",
+      "folder": [
+        "Données et contenus football",
+        "Matchs"
+      ],
       "technique": "VL et PE",
       "steps": [
         {
@@ -1339,7 +1459,10 @@
       "id": "TC-V3-01",
       "name": "TC-V3-01 — Prochains matchs de l'accueil",
       "reference": "TC-V3-01",
-      "folder": "V3 — parcours enrichis",
+      "folder": [
+        "Données et contenus football",
+        "Matchs"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1361,7 +1484,10 @@
       "id": "TC-V3-02",
       "name": "TC-V3-02 — Prochains matchs : états vide et erreur",
       "reference": "TC-V3-02",
-      "folder": "V3 — parcours enrichis",
+      "folder": [
+        "Données et contenus football",
+        "Matchs"
+      ],
       "technique": "PE (invalide) et VL",
       "steps": [
         {
@@ -1383,7 +1509,10 @@
       "id": "TC-V3-03",
       "name": "TC-V3-03 — Fiche équipe enrichie",
       "reference": "TC-V3-03",
-      "folder": "V3 — parcours enrichis",
+      "folder": [
+        "Données et contenus football",
+        "Équipes et compétitions"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1402,10 +1531,12 @@
       "description": "<p><strong>Technique :</strong> CT</p><p><strong>Résultat obtenu :</strong> Panneaux affichés, données cohérentes avec l&#x27;API</p><p><strong>Exigences :</strong> R-22</p>"
     },
     {
-      "id": "TC-V3-04",
-      "name": "TC-V3-04 — Favori depuis la fiche équipe",
-      "reference": "TC-V3-04",
-      "folder": "V3 — parcours enrichis",
+      "id": "TC-FAV-10",
+      "name": "TC-FAV-10 — Favori depuis la fiche équipe",
+      "reference": "TC-FAV-10",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "TD",
       "steps": [
         {
@@ -1424,10 +1555,12 @@
       "description": "<p><strong>Technique :</strong> TD</p><p><strong>Résultat obtenu :</strong> États et persistance conformes</p><p><strong>Exigences :</strong> R-22</p>"
     },
     {
-      "id": "TC-V3-05",
-      "name": "TC-V3-05 — Tableau de bord des favoris",
-      "reference": "TC-V3-05",
-      "folder": "V3 — parcours enrichis",
+      "id": "TC-FAV-11",
+      "name": "TC-FAV-11 — Tableau de bord des favoris",
+      "reference": "TC-FAV-11",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1446,10 +1579,12 @@
       "description": "<p><strong>Technique :</strong> CT</p><p><strong>Résultat obtenu :</strong> Cartes conformes, ordre et contextes corrects</p><p><strong>Exigences :</strong> R-23</p>"
     },
     {
-      "id": "TC-V3-06",
-      "name": "TC-V3-06 — Tableau de bord : cloisonnement et persistance",
-      "reference": "TC-V3-06",
-      "folder": "V3 — parcours enrichis",
+      "id": "TC-FAV-12",
+      "name": "TC-FAV-12 — Tableau de bord : cloisonnement et persistance",
+      "reference": "TC-FAV-12",
+      "folder": [
+        "Favoris"
+      ],
       "technique": "TD",
       "steps": [
         {
@@ -1471,7 +1606,10 @@
       "id": "TC-V3-07",
       "name": "TC-V3-07 — Détail de match enrichi et confrontations",
       "reference": "TC-V3-07",
-      "folder": "V3 — parcours enrichis",
+      "folder": [
+        "Données et contenus football",
+        "Matchs"
+      ],
       "technique": "CT",
       "steps": [
         {
@@ -1493,7 +1631,9 @@
       "id": "TC-V3-08",
       "name": "TC-V3-08 — Responsive et absence d'erreur JavaScript",
       "reference": "TC-V3-08",
-      "folder": "V3 — parcours enrichis",
+      "folder": [
+        "Sécurité et robustesse"
+      ],
       "technique": "EX",
       "steps": [
         {
@@ -1515,7 +1655,10 @@
       "id": "TC-V3-09",
       "name": "TC-V3-09 — Non-régression V1 en données réelles : équipe inconnue",
       "reference": "TC-V3-09",
-      "folder": "V3 — parcours enrichis",
+      "folder": [
+        "Données et contenus football",
+        "Équipes et compétitions"
+      ],
       "technique": "PE (invalide) et VL",
       "steps": [
         {

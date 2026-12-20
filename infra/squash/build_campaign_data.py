@@ -25,18 +25,27 @@ TRACE_FILE = ROOT / "docs" / "TRACEABILITY.md"
 OUTPUT_FILE = ROOT / "infra" / "squash" / "campaign_data.json"
 
 TC_PATTERN = re.compile(r"TC-[A-Z0-9]+-\d+")
+FOOTBALL_FOLDER = "Données et contenus football"
 FOLDER_BY_PREFIX = {
-    "AUTH": "Authentification",
-    "FOOT": "Football",
-    "FAV": "Favoris",
-    "SEC": "Sécurité et robustesse",
+    "AUTH": ["Authentification"],
+    "FOOT": [FOOTBALL_FOLDER, "Équipes et compétitions"],
+    "FAV": ["Favoris"],
+    "SEC": ["Sécurité et robustesse"],
     # V2 : buteurs, actualités, presse et détail de match.
-    "SCOR": "Football",
-    "NEWS": "Football",
-    "PRESS": "Football",
-    "MATCH": "Football",
-    # V3 : parcours enrichis (prochains matchs, fiche équipe, favoris, match).
-    "V3": "V3 — parcours enrichis",
+    "SCOR": [FOOTBALL_FOLDER, "Buteurs et passeurs"],
+    "NEWS": [FOOTBALL_FOLDER, "Actualités et presse"],
+    "PRESS": [FOOTBALL_FOLDER, "Actualités et presse"],
+    "MATCH": [FOOTBALL_FOLDER, "Matchs"],
+}
+# V3 : parcours enrichis répartis par axe fonctionnel.
+FOLDER_BY_CASE = {
+    "TC-FOOT-03": [FOOTBALL_FOLDER, "Matchs"],
+    "TC-V3-01": [FOOTBALL_FOLDER, "Matchs"],
+    "TC-V3-02": [FOOTBALL_FOLDER, "Matchs"],
+    "TC-V3-03": [FOOTBALL_FOLDER, "Équipes et compétitions"],
+    "TC-V3-07": [FOOTBALL_FOLDER, "Matchs"],
+    "TC-V3-08": ["Sécurité et robustesse"],
+    "TC-V3-09": [FOOTBALL_FOLDER, "Équipes et compétitions"],
 }
 CRITICAL_REQUIREMENTS = {"R-14", "R-15"}
 MAJOR_NON_FUNCTIONAL = {"R-16"}
@@ -50,8 +59,8 @@ HIGH_IMPORTANCE_CASES = {
     "TC-FAV-07",
     "TC-V3-01",
     "TC-V3-03",
-    "TC-V3-05",
     "TC-V3-07",
+    "TC-FAV-11",
 }
 PREREQUISITE = (
     "Application démarrée (docker compose up --build --detach --wait), "
@@ -80,7 +89,7 @@ def read_test_cases() -> list[dict]:
                 "id": tc_id,
                 "name": f"{tc_id} — {title}",
                 "reference": tc_id,
-                "folder": FOLDER_BY_PREFIX[prefix],
+                "folder": FOLDER_BY_CASE.get(tc_id) or FOLDER_BY_PREFIX[prefix],
                 "technique": technique,
                 "steps": [{"action": steps, "expected": expected}],
                 "obtained": obtained,

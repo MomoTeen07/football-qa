@@ -2,9 +2,9 @@
 
 | Élément | Valeur |
 |---|---|
-| Dernière mise à jour | 26/11/2026 |
-| Commit de référence | Version livrée : tag `v3.1.1-campagne-finale` (`c5549c9`) — les commits documentaires suivants ne changent pas le livrable ; `main` à jour avec `git log -1` ; version de code V3 : `3ba1ec9` (tag `v3.0`) ; campagne Squash V1 exécutée sur `a0ea6e6` |
-| Branches ouvertes | `main` uniquement : `app/v2` et `app/v3` ont été fusionnées le 24/11/2026 (PR #17) |
+| Dernière mise à jour | 20/12/2026 |
+| Commit de référence | Version livrée : tag `v3.1.1-campagne-finale` (`c5549c9`) ; `main` a depuis avancé de 3 commits (documentation et isolation du projet Compose Squash, code applicatif inchangé) ; version de code V3 : `3ba1ec9` (tag `v3.0`) ; campagne Squash V1 exécutée sur `a0ea6e6` |
+| Branches | Branche de travail : `main`. `app/v2` et `app/v3` ont été fusionnées dans `main` le 24/11/2026 (PR #17) et subsistent comme références distantes (`origin/app/v2`, `origin/app/v3`), avec `origin/chore/point-de-reprise-v3` et `origin/qa/campagne-finale-v3` ; la branche locale `qa/campagne-finale-v3` n'est pas fusionnée dans `main` |
 | État | V3 intégrée à `main`, campagne finale V3 terminée, CI verte, 222 vérifications automatiques vertes en données réelles + 4 `xfail`, 59 cas manuels, 5 anomalies |
 | Reste à faire | Slides, captures et répétition de la soutenance ; vérifier la date et le format de dépôt |
 
@@ -15,7 +15,7 @@ réel du dépôt et des environnements locaux, pas seulement l'intention.
 
 | Domaine | Livrable | État |
 |---|---|---|
-| Cadrage | `docs/TEST_PLAN.md` (périmètre, hypothèses, 10 risques, critères d'entrée/sortie, § 1.1 choix de l'application) | Terminé |
+| Cadrage | `docs/TEST_PLAN.md` (périmètre, hypothèses, 10 risques, critères d'entrée/sortie, § 1.1 choix de l'application) | Terminé ; validation du formateur confirmée le 20/12/2026 |
 | Cas manuels | `docs/TEST_CASES.md` (59 cas : 36 V1 + 14 V2 + 9 V3, techniques PE/VL/TD/EX, résultats) | V1 : 32/36 ; V2 : 14/14 ; V3 : 8/9, 5 anomalies au total |
 | Anomalies | `docs/ANOMALIES.md` (ANO-001 à ANO-005, reproduction, preuve, gravité, priorité) | Terminé, non corrigées volontairement |
 | Traçabilité | `docs/TRACEABILITY.md` (25 exigences, 59 cas, 18 endpoints V1/V2/V3) | Terminé, 59/59 cas tracés |
@@ -26,14 +26,14 @@ réel du dépôt et des environnements locaux, pas seulement l'intention.
 | Backend | 19 tests unitaires (sécurité, presse, service football) | Vérifié le 22/11/2026 |
 | CI | `.github/workflows/ci.yml` (2 jobs, 4 artefacts, Allure agrégé) | Verte sur `main` |
 | Campagne | Squash TM 15.0.3 : `infra/squash/`, 25 exigences, 59 cas, 54 `SUCCESS` / 5 `FAILURE` | Terminé, vérifié par API |
-| **V2 — F2 buteurs/passeurs** | API `/scorers`, onglet « Buteurs », bascule Buts/Passes, 9 tests PyTest, 3 tests UI, 4 requêtes Postman | **Terminé sur `app/v2`** |
-| **V2 — F3a actualités** | API `/news`, section « Résultats récents » à l'accueil, 6 tests PyTest, 2 tests UI, 2 requêtes Postman | **Terminé sur `app/v2`** |
-| **V2 — F3b presse** | API `/press` toujours `200`, section « À la une », 6 tests unitaires, 3 tests API, 1 test UI, 2 requêtes Postman | **Terminé sur `app/v2`** |
-| **V2 — F4 détail de match** | API `/matches/{id}` (404 propre), page `/matches/:id`, liens depuis la liste et les actualités, 3 tests API, 2 tests UI, 2 requêtes Postman | **Terminé sur `app/v2`** |
-| **V2 — F1 pagination matchs** | API `/matches` (`page`, `page_size`, `status`, `team_id`, `sort`), filtres/tri/pagination UI | **Terminé sur `app/v2` (`c37e9d0`)** |
+| **V2 — F2 buteurs/passeurs** | API `/scorers`, onglet « Buteurs », bascule Buts/Passes, 9 tests PyTest, 3 tests UI, 4 requêtes Postman | **Terminé (branche `app/v2`, intégrée à `main` le 24/11/2026)** |
+| **V2 — F3a actualités** | API `/news`, section « Résultats récents » à l'accueil, 6 tests PyTest, 2 tests UI, 2 requêtes Postman | **Terminé (branche `app/v2`, intégrée à `main` le 24/11/2026)** |
+| **V2 — F3b presse** | API `/press` toujours `200`, section « À la une », 6 tests unitaires, 3 tests API, 1 test UI, 2 requêtes Postman | **Terminé (branche `app/v2`, intégrée à `main` le 24/11/2026)** |
+| **V2 — F4 détail de match** | API `/matches/{id}` (404 propre), page `/matches/:id`, liens depuis la liste et les actualités, 3 tests API, 2 tests UI, 2 requêtes Postman | **Terminé (branche `app/v2`, intégrée à `main` le 24/11/2026)** |
+| **V2 — F1 pagination matchs** | API `/matches` (`page`, `page_size`, `status`, `team_id`, `sort`), filtres/tri/pagination UI | **Terminé (branche `app/v2`, `c37e9d0`, intégrée à `main` le 24/11/2026)** |
 | **V3 — F1 prochains matchs** | API `/fixtures`, carte « Prochains matchs » de l'accueil, exclusion des matchs commencés | **Terminé et testé (TC-V3-01, 02)** |
-| **V3 — F2 fiche équipe** | Panneaux classement/forme, prochain match avec repli au-delà de 10 jours, derniers résultats | **Terminé et testé (TC-V3-03, 04)** |
-| **V3 — F3 favoris** | API `/favorites/overview`, tableau de bord par équipe, dégradation gracieuse | **Terminé et testé (TC-V3-05, 06)** |
+| **V3 — F2 fiche équipe** | Panneaux classement/forme, prochain match avec repli au-delà de 10 jours, derniers résultats | **Terminé et testé (TC-V3-03, TC-FAV-10)** |
+| **V3 — F3 favoris** | API `/favorites/overview`, tableau de bord par équipe, dégradation gracieuse | **Terminé et testé (TC-FAV-11, 12)** |
 | **V3 — F4 détail match** | API `/matches/{id}/head2head`, classement/forme, derniers matchs antérieurs, confrontations | **Terminé et testé (TC-V3-07)** |
 | **V3 — robustesse** | Boutons « Réessayer » secondaires, document HTML complet avec `meta viewport`, tableaux mobiles défilables avec indication | **Terminé et testé (TC-V3-08)** |
 
@@ -76,7 +76,7 @@ La campagne Squash finale cible la V3 (`3ba1ec9`, tag `v3.0`) et intègre les
 campagne V1 (`a0ea6e6`) reste l'historique documenté dans `TEST_CASES.md` et
 `CAMPAIGN_REPORT.md`.
 
-### V2 terminée (branche `app/v2`, base = tag `v1.0-campagne-v1`)
+### V2 terminée (branche `app/v2`, base = tag `v1.0-campagne-v1`, intégrée à `main` le 24/11/2026)
 
 | Élément | État |
 |---|---|
@@ -88,7 +88,7 @@ campagne V1 (`a0ea6e6`) reste l'historique documenté dans `TEST_CASES.md` et
 | F3b presse | **Implémentée et verte** (22/11/2026) : flux RMC, route toujours `200`, cache 600 s, dégradation gracieuse |
 | F4 détail de match | **Implémentée et verte** (22/11/2026) : `/matches/{id}`, 404 propre, page dédiée |
 
-### V3 en cours (branche `app/v3`, base = `app/v2`)
+### V3 terminée et intégrée à `main` (branche `app/v3`, base = `app/v2`, PR #17 du 24/11/2026)
 
 | Élément | État |
 |---|---|

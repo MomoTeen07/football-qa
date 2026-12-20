@@ -122,7 +122,7 @@ exploratoires.
 | R9 | Régression visuelle ou de navigation | 3 | 1 | 3 | Suite Playwright `championships.spec.js`, `smoke.spec.js` |
 | R10 | Environnement non reproductible (CI ≠ local) | 1 | 3 | 3 | Pipeline GitHub Actions identique à la procédure locale |
 | R11 | Indisponibilité ou quota du fournisseur football-data.org | 3 | 2 | **6** | TC-V3-01, TC-V3-02, TC-V3-07, cache 900 s, reprise bornée, ANO-005, mode simulé de repli |
-| R12 | Contexte V3 incohérent (classement, forme, prochain match, confrontations) | 2 | 2 | 4 | TC-V3-03, TC-V3-05, TC-V3-07, oracle API des tests UI |
+| R12 | Contexte V3 incohérent (classement, forme, prochain match, confrontations) | 2 | 2 | 4 | TC-V3-03, TC-FAV-11, TC-V3-07, oracle API des tests UI |
 | R13 | Interface inutilisable sur petit écran | 2 | 1 | 2 | TC-V3-08, vérification mobile 320/390 px |
 
 ### 4.3 Priorisation retenue

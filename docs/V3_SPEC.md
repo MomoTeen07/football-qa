@@ -132,9 +132,9 @@ non-régression en données réelles.
 | TC-V3-01 | Prochains matchs triés, sans match commencé, liens conformes |
 | TC-V3-02 | États vide et erreur récupérables |
 | TC-V3-03 | Fiche équipe enrichie cohérente avec l'API |
-| TC-V3-04 | Favori ajouté, conservé et retiré depuis la fiche |
-| TC-V3-05 | Tableau de bord des favoris complet |
-| TC-V3-06 | Cloisonnement et persistance conformes |
+| TC-FAV-10 | Favori ajouté, conservé et retiré depuis la fiche |
+| TC-FAV-11 | Tableau de bord des favoris complet |
+| TC-FAV-12 | Cloisonnement et persistance conformes |
 | TC-V3-07 | Détail de match et confrontations conformes |
 | TC-V3-08 | Responsive 320/390/1920 px, aucune erreur JavaScript |
 | TC-V3-09 | **Anomalie ANO-005** : 502 au lieu de 404 pour une équipe inconnue en réel |

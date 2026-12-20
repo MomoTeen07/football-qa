@@ -35,8 +35,8 @@ identifiants de cas renvoient à `docs/TEST_CASES.md`, ceux des anomalies à
 | R-19 | La page d'accueil peut afficher des titres de presse attribués à leur source, sans qu'une panne du flux ne dégrade le service | TC-PRESS-01, TC-PRESS-02, TC-PRESS-03 | `test_football.py` (3 tests de contrat), `backend/tests/test_press.py` (6 tests : parsing, timeout, XML invalide, HTTP 503, troncature, limite), `news.spec.js` (1 test tolérant), Postman (2 requêtes) | — | Conforme |
 | R-20 | Un visiteur peut ouvrir le détail d'un match depuis la liste ou les actualités ; un identifiant inconnu renvoie 404 | TC-MATCH-01, TC-MATCH-02, TC-MATCH-03 | `test_football.py` (3 tests : contrat JSON Schema, 404, 422), `match.spec.js` (2 tests), Postman (2 requêtes) | — | Conforme |
 | R-21 | La page d'accueil affiche les prochains matchs des six compétitions, triés, sans matchs déjà commencés, avec états vide et erreur récupérables | TC-V3-01, TC-V3-02 | `test_football.py` (fixtures : contrat, tri, exclusion, bornes), `smoke.spec.js` (2 tests), Postman (1 requête) | — | Conforme |
-| R-22 | La fiche équipe affiche à la demande le classement, la forme, le prochain match et les derniers résultats, et permet de gérer le favori | TC-V3-03, TC-V3-04 | `test_football.py` (fiche, classement, filtres), `championships.spec.js`, `favorites.spec.js`, Postman | — | Conforme |
-| R-23 | Le tableau de bord des favoris affiche classement, forme, derniers résultats et prochain match, avec cloisonnement et persistance | TC-V3-05, TC-V3-06 | `test_favorites.py::test_favorites_overview_contains_context`, `test_favorites.py::test_favorites_are_scoped_to_the_authenticated_user`, `favorites.spec.js`, Postman | — | Conforme |
+| R-22 | La fiche équipe affiche à la demande le classement, la forme, le prochain match et les derniers résultats, et permet de gérer le favori | TC-V3-03, TC-FAV-10 | `test_football.py` (fiche, classement, filtres), `championships.spec.js`, `favorites.spec.js`, Postman | — | Conforme |
+| R-23 | Le tableau de bord des favoris affiche classement, forme, derniers résultats et prochain match, avec cloisonnement et persistance | TC-FAV-11, TC-FAV-12 | `test_favorites.py::test_favorites_overview_contains_context`, `test_favorites.py::test_favorites_are_scoped_to_the_authenticated_user`, `favorites.spec.js`, Postman | — | Conforme |
 | R-24 | Le détail de match expose le contexte sportif et les confrontations directes, avec états vide et erreur | TC-V3-07 | `test_football.py` (détail, head2head, contrat JSON Schema), `match.spec.js`, Postman | — | Conforme |
 | R-25 | L'interface reste utilisable de 320 px à 1920 px et les erreurs secondaires sont récupérables sans erreur JavaScript | TC-V3-08 | Vérification manuelle mobile (iPhone 13, Galaxy S9+), `smoke.spec.js`, `match.spec.js` | — | Conforme |
 
@@ -46,7 +46,7 @@ identifiants de cas renvoient à `docs/TEST_CASES.md`, ceux des anomalies à
 |---|---|---|---|---|---|
 | R-14 | Seuls les jetons signés et non expirés donnent accès aux ressources personnelles | TC-SEC-01, TC-SEC-02, TC-SEC-03, TC-SEC-04 | `test_security.py` (5 variantes de jetons invalides), Postman (3 requêtes) | — | Conforme |
 | R-15 | Les entrées invalides sont refusées avec un code 4xx explicite | TC-SEC-06, TC-SEC-07, TC-SEC-08, TC-SEC-09, TC-V3-09 ; TC-AUTH-03, TC-AUTH-04, TC-AUTH-05, TC-AUTH-06, TC-AUTH-07, TC-AUTH-08 | `test_auth.py`, `test_favorites.py` (16 cas pilotés par données), `test_football.py::test_unknown_team_returns_404` | ANO-001, ANO-002, ANO-005 | Partiel : 2 champs sans contrôle métier et erreur fournisseur mal traduite |
-| R-16 | Le service expose un état de santé fiable et une CI qui exécute les suites | TC-SEC-10 | `.github/workflows/ci.yml` (2 jobs), 3 artefacts | ANO-003 | Partiel : `/health` ne teste pas la base |
+| R-16 | Le service expose un état de santé fiable et une CI qui exécute les suites | TC-SEC-10 | `.github/workflows/ci.yml` (2 jobs), 4 artefacts standards (`allure-results-backend`, `playwright-report`, `postman-report`, `allure-report`) + 1 conditionnel (`playwright-test-results`, publié uniquement en cas d'échec) | ANO-003 | Partiel : `/health` ne teste pas la base |
 
 ## 3. Traçabilité inverse (anomalie → couverture)
 
@@ -79,7 +79,7 @@ identifiants de cas renvoient à `docs/TEST_CASES.md`, ceux des anomalies à
 | `/api/favorites/{id}` | DELETE | TC-FAV-04, 05, 06 | PyTest + Playwright + Postman |
 | `/api/football/fixtures` | GET | TC-V3-01, TC-V3-02 | PyTest + Playwright + Postman |
 | `/api/football/matches/{id}/head2head` | GET | TC-V3-07 | PyTest + Playwright + Postman |
-| `/api/favorites/overview` | GET | TC-V3-05, TC-V3-06 | PyTest + Playwright + Postman |
+| `/api/favorites/overview` | GET | TC-FAV-11, TC-FAV-12 | PyTest + Playwright + Postman |
 
 **Couverture des endpoints : 18 / 18 (100 %) pour la campagne finale V3.**
 Les trois endpoints V3 sont couverts par des cas manuels et par les suites

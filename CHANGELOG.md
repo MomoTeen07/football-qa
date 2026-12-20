@@ -6,6 +6,22 @@ versionnage sémantique.
 
 ## [Non publié]
 
+### Modifié — arborescence Squash fonctionnelle et renommages de cas (20/12/2026)
+
+- **Arborescence Squash TM** : les 5 dossiers plats deviennent 4 dossiers racine
+  (*Authentification*, *Données et contenus football*, *Favoris*,
+  *Sécurité et robustesse*) et 4 sous-dossiers sous *Données et contenus
+  football* (*Équipes et compétitions*, *Matchs*, *Buteurs et passeurs*,
+  *Actualités et presse*) ; les cas V3 sont répartis par axe fonctionnel
+  (`docs/SQUASH.md`, `docs/GUIDE.md`).
+- **Seed hiérarchique** : `build_campaign_data.py` émet un chemin de dossier par
+  cas, `seed_campaign.py` crée les dossiers parents avant leurs sous-dossiers
+  et `campaign_data.json` est régénéré (59 cas, 8 dossiers).
+- **Renommages** : les cas `TC-V3-04`, `TC-V3-05` et `TC-V3-06` deviennent
+  `TC-FAV-10`, `TC-FAV-11` et `TC-FAV-12` ; références alignées dans
+  `docs/TEST_CASES.md`, `docs/TRACEABILITY.md`, `docs/TEST_PLAN.md`,
+  `docs/V3_SPEC.md`, `PROJECT_CONTEXT.md` et les données de campagne.
+
 ### Modifié — projet Compose Squash TM isolé (02/12/2026)
 
 - `infra/squash/docker-compose.yml` déclare désormais `name: football-qa-squash`
