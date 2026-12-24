@@ -9,7 +9,7 @@
 
 | Élément | Valeur |
 |---|---|
-| Dépôt | `C:\Users\MAbdo\Desktop\Football\MyFinalProject` (chemin actuel) |
+| Dépôt | `C:\Users\MAbdo\Desktop\Football\Football` (chemin actuel) |
 | Remote | `https://github.com/MomoTeen07/football-qa.git` |
 | Branche de travail | `app/v2`, dernier commit `c52dcb4`, arbre propre |
 | `main` | **figée**, tag `v1.0-campagne-v1` (`eabd40f`), CI verte |

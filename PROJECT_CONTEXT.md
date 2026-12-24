@@ -3,7 +3,7 @@
 | Élément | Valeur |
 |---|---|
 | Dernière mise à jour | 20/12/2026 |
-| Commit de référence | Version livrée : tag `v3.1.1-campagne-finale` (`c5549c9`) ; `main` a depuis avancé de 3 commits (documentation et isolation du projet Compose Squash, code applicatif inchangé) ; version de code V3 : `3ba1ec9` (tag `v3.0`) ; campagne Squash V1 exécutée sur `a0ea6e6` |
+| Commit de référence | Version livrée : tag `v3.1.1-campagne-finale` (`c5549c9`) ; `main` a depuis avancé de 4 commits (documentation et isolation du projet Compose Squash, code applicatif inchangé) ; version de code V3 : `3ba1ec9` (tag `v3.0`) ; campagne Squash V1 exécutée sur `a0ea6e6` |
 | Branches | Branche de travail : `main`. `app/v2` et `app/v3` ont été fusionnées dans `main` le 24/11/2026 (PR #17) et subsistent comme références distantes (`origin/app/v2`, `origin/app/v3`), avec `origin/chore/point-de-reprise-v3` et `origin/qa/campagne-finale-v3` ; la branche locale `qa/campagne-finale-v3` n'est pas fusionnée dans `main` |
 | État | V3 intégrée à `main`, campagne finale V3 terminée, CI verte, 222 vérifications automatiques vertes en données réelles + 4 `xfail`, 59 cas manuels, 5 anomalies |
 | Reste à faire | Slides, captures et répétition de la soutenance ; vérifier la date et le format de dépôt |
@@ -108,7 +108,7 @@ ne sont jamais supprimés, seulement adaptés dans la PR qui change l'API.
 ## 3. Reprise en 5 minutes
 
 ```powershell
-cd C:\Users\MAbdo\Desktop\Football\MyFinalProject
+cd C:\Users\MAbdo\Desktop\Football\Football
 git pull --ff-only origin main
 git log --oneline -5
 docker ps --format "{{.Names}} | {{.Status}} | {{.Ports}}"
@@ -165,7 +165,7 @@ python infra/squash/seed_campaign.py
 
 | Stack | Conteneurs | Ports | Démarrage |
 |---|---|---|---|
-| Application | `myfinalproject-{db,backend,frontend}` | 5433, 8001, 5174 | `docker compose up -d --wait` |
+| Application | `football-{db,backend,frontend}` | 5433, 8001, 5174 | `docker compose up -d --wait` |
 | Squash TM | `football-qa-squash-squashtm-{db,}` | 8090 | `docker compose -f infra/squash/docker-compose.yml up -d` |
 | Tests de l'agent | `football-qa-test-{db,backend,frontend}` | 5434, 8002, 5175 | `football-qa-agents/infra/docker-compose.test.yml` |
 
@@ -176,12 +176,12 @@ changer hors projet). Ne jamais versionner `.env` ni les clés.
 
 | Chemin | Rôle |
 |---|---|
-| `C:\Users\MAbdo\Desktop\Football\MyFinalProject` | Copie unique : branches, PR, tests et application. `main` contient la V3 (tags `v3.0` puis `v3.1.1-campagne-finale`). |
+| `C:\Users\MAbdo\Desktop\Football\Football` | Copie unique : branches, PR, tests et application. `main` contient la V3 (tags `v3.0` puis `v3.1.1-campagne-finale`). |
 
 Depuis le 24/11/2026, les deux dépôts sont regroupés dans
 `C:\Users\MAbdo\Desktop\Football\` : l'application ici, les agents dans
 `football-qa-agents`. La stack de test des agents construit l'application avec
-`context: ../../MyFinalProject/backend` et `.../frontend` : ne pas renommer ni
+`context: ../../Football/backend` et `.../frontend` : ne pas renommer ni
 déplacer ce dossier.
 
 ## 6. Règles de travail à conserver
@@ -266,15 +266,15 @@ Le travail se fait sur deux machines. **Seul Git se synchronise** :
 git -C C:\Users\stgadmin\Desktop\football-qa-agents switch main
 git -C C:\Users\stgadmin\Desktop\football-qa-agents pull --ff-only
 
-git -C <chemin_MyFinalProject> switch main
-git -C <chemin_MyFinalProject> pull --ff-only
+git -C <chemin_Football> switch main
+git -C <chemin_Football> pull --ff-only
 
 # 2. Aucun second clone à resynchroniser : une seule copie (voir § 5).
 ```
 
 ```powershell
 # 3. Vérifier les prérequis locaux, sans afficher les secrets
-Test-Path <chemin_MyFinalProject>\.env
+Test-Path <chemin_Football>\.env
 Test-Path C:\Users\stgadmin\Desktop\football-qa-agents\.env
 
 # 4. Réinstaller les dépendances du projet d'agents
@@ -285,7 +285,7 @@ cd C:\Users\stgadmin\Desktop\football-qa-agents
 
 ```powershell
 # 5. Reconstruire les stacks (les volumes sont locaux à chaque PC)
-cd <chemin_MyFinalProject>
+cd <chemin_Football>
 docker compose up -d --build --wait
 docker compose -f infra/squash/docker-compose.yml up -d
 
@@ -319,7 +319,7 @@ cd C:\Users\stgadmin\Desktop\football-qa-agents
 2. **Ne jamais transmettre `.env`** par chat, mail ou commit : les clés sont
    locales à chaque machine (elles existent déjà sur le PC professionnel).
 3. **Vérifier le chemin du projet cible** : depuis
-   `football-qa-agents/infra`, `..\..\MyFinalProject` doit pointer vers le dépôt
+   `football-qa-agents/infra`, `..\..\Football` doit pointer vers le dépôt
    de l'application ; sinon la stack `football-qa-test` ne construit rien.
 4. **Ports attendus** : 8001/5174/5433 (application), 8002/5175/5434 (tests des
    agents), 8090 (Squash), 5180 (bureau). Libérer tout conflit avant `up`.
