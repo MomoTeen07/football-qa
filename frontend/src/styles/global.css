@@ -242,36 +242,3 @@ details summary { margin-top: 10px; color: #e2bd69; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
-
-.demo-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 1.1fr);
-  gap: 28px;
-  margin: 10px 0 34px;
-  padding: 24px;
-  border: 1px solid rgba(194, 157, 87, .55);
-  border-radius: 5px;
-  background: linear-gradient(135deg, rgba(64, 49, 29, .9), rgba(24, 19, 15, .95));
-}
-.demo-head h2 { margin: 8px 0 10px; font-size: 24px; }
-.demo-head p { color: #d0c3ae; margin: 0; }
-.demo-steps {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.demo-steps li {
-  display: grid;
-  gap: 3px;
-  padding: 10px 12px;
-  border: 1px solid rgba(194, 157, 87, .3);
-  border-radius: 4px;
-  background: rgba(15, 12, 10, .45);
-}
-.demo-steps b { color: #e2bd69; }
-.demo-steps span { color: #d0c3ae; font-size: 14px; }
-@media (max-width: 820px) {
-  .demo-panel { grid-template-columns: 1fr; }
-}
