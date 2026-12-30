@@ -125,34 +125,3 @@ def head_to_head(
     limit: int = Query(5, ge=1, le=10, description="Nombre de confrontations"),
 ):
     return get_head_to_head(match_id, limit=limit)
-
-
-@router.get("/demo")
-def demo():
-    """Panneau de démonstration temporaire pour visualiser les changements QA."""
-    return {
-        "badge": "DÉMO QA",
-        "title": "Bandeau de démonstration",
-        "message": (
-            "Panneau temporaire ajouté pour tester la détection de changements "
-            "et le bureau virtuel pendant l'exécution d'une mission."
-        ),
-        "steps": [
-            {
-                "label": "Détection",
-                "detail": "Le changement touche l'API et l'interface.",
-            },
-            {
-                "label": "Synchronisation",
-                "detail": "La stack de test est reconstruite avant le test.",
-            },
-            {
-                "label": "Test ciblé",
-                "detail": "API et UI sont vérifiées par les agents QA.",
-            },
-            {
-                "label": "Suivi",
-                "detail": "Le bureau virtuel reste visible pendant la mission.",
-            },
-        ],
-    }
