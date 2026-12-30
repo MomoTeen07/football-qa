@@ -19,6 +19,8 @@ from app.services.football_service import (
 
 router = APIRouter(prefix="/api/football", tags=["football"])
 
+# Démo QA : commentaire sans impact fonctionnel pour tester /changes.
+
 MatchStatus = Literal[
     "SCHEDULED",
     "TIMED",
