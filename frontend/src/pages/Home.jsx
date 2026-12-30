@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
+import DemoBanner from '../components/DemoBanner';
 import { formatShortDate } from '../components/MatchRow';
 
 const relativeFormatter = new Intl.RelativeTimeFormat('fr', { numeric: 'auto' });
@@ -120,6 +121,8 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      <DemoBanner />
 
       <section className="news" aria-labelledby="news-title">
         <div className="news-head">
