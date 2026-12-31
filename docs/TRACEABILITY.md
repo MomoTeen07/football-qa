@@ -46,7 +46,7 @@ identifiants de cas renvoient à `docs/TEST_CASES.md`, ceux des anomalies à
 |---|---|---|---|---|---|
 | R-14 | Seuls les jetons signés et non expirés donnent accès aux ressources personnelles | TC-SEC-01, TC-SEC-02, TC-SEC-03, TC-SEC-04 | `test_security.py` (5 variantes de jetons invalides), Postman (3 requêtes) | — | Conforme |
 | R-15 | Les entrées invalides sont refusées avec un code 4xx explicite | TC-SEC-06, TC-SEC-07, TC-SEC-08, TC-SEC-09, TC-V3-09 ; TC-AUTH-03, TC-AUTH-04, TC-AUTH-05, TC-AUTH-06, TC-AUTH-07, TC-AUTH-08 | `test_auth.py`, `test_favorites.py` (16 cas pilotés par données), `test_football.py::test_unknown_team_returns_404` | ANO-001, ANO-002, ANO-005 | Partiel : 2 champs sans contrôle métier et erreur fournisseur mal traduite |
-| R-16 | Le service expose un état de santé fiable et une CI qui exécute les suites | TC-SEC-10 | `.github/workflows/ci.yml` (2 jobs), 4 artefacts standards (`allure-results-backend`, `playwright-report`, `postman-report`, `allure-report`) + 1 conditionnel (`playwright-test-results`, publié uniquement en cas d'échec) | ANO-003 | Partiel : `/health` ne teste pas la base |
+| R-16 | Le service expose un état de santé fiable et une CI qui exécute les suites | TC-SEC-10 | `backend/tests/test_health.py` (2 tests), `.github/workflows/ci.yml` (2 jobs), 4 artefacts standards (`allure-results-backend`, `playwright-report`, `postman-report`, `allure-report`) + 1 conditionnel (`playwright-test-results`, publié uniquement en cas d'échec) | — (ANO-003 corrigée le 31/12/2026) | Conforme après correction : `/health` interroge la base et renvoie `503` en cas de panne |
 
 ## 3. Traçabilité inverse (anomalie → couverture)
 
@@ -54,7 +54,7 @@ identifiants de cas renvoient à `docs/TEST_CASES.md`, ceux des anomalies à
 |---|---|---|---|---|
 | ANO-001 | R-08, R-15 | TC-SEC-08 | `test_unknown_team_cannot_be_added_as_favorite` (`xfail` strict) | `docs/ANOMALIES.md` § ANO-001 |
 | ANO-002 | R-08, R-15 | TC-SEC-09 | `test_crest_url_scheme_is_restricted` (`xfail` strict) | `docs/ANOMALIES.md` § ANO-002 |
-| ANO-003 | R-16 | TC-SEC-10 | Vérification manuelle (base arrêtée) | `docs/ANOMALIES.md` § ANO-003 |
+| ANO-003 | R-16 | TC-SEC-10 | `backend/tests/test_health.py` (non-régression) — **corrigée le 31/12/2026** | `docs/ANOMALIES.md` § ANO-003 |
 | ANO-004 | R-02 (robustesse) | TC-SEC-05 | `test_repeated_failed_logins_are_throttled` (`xfail` strict) | `docs/ANOMALIES.md` § ANO-004 |
 | ANO-005 | R-07, R-15 | TC-V3-09 | `test_unknown_team_returns_404` (`xfail` strict en données réelles) | `docs/ANOMALIES.md` § ANO-005 |
 

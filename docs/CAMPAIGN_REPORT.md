@@ -8,7 +8,7 @@
 | Testeur | Mohamed Abdo |
 | Environnement | Docker local : API `:8001`, UI `:5174`, PostgreSQL 16. V1 en mode simulé ; V2/V3 en **données réelles** |
 | Outils | PyTest, Playwright (POM), Postman/Newman, Allure, GitHub Actions, Squash TM |
-| Statut | **Campagne conforme aux critères de sortie**, 5 anomalies ouvertes documentées |
+| Statut | **Campagne conforme aux critères de sortie**, 5 anomalies documentées (photo du 25/11/2026 ; **ANO-003 corrigée le 31/12/2026**) |
 
 ## 1. Résumé exécutif
 
