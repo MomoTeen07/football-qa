@@ -69,7 +69,7 @@ d'équivalence** (PE), **valeurs limites** (VL), **table de décision** (TD),
 | TC-SEC-07 | Nom d'équipe vide ou espaces | VL | `team_name` = `""`, `"   "`, 151 caractères | 422, champ `team_name` en erreur | 422 | Passé (automatisé API) |
 | TC-SEC-08 | Équipe inexistante acceptée en favori | PE (invalide) | `POST /api/favorites` avec `team_id = 987654321`, `team_name = "Ghost FC"` | 422 : l'équipe n'existe pas dans le référentiel | **201**, favori créé | **Anomalie ANO-001** |
 | TC-SEC-09 | Schéma d'URL de l'écusson | PE (invalide) | `team_crest = "javascript:alert(1)"` | 422 : schéma non autorisé | **201**, valeur stockée telle quelle | **Anomalie ANO-002** |
-| TC-SEC-10 | Santé du service avec base arrêtée | — | `docker compose stop db`, puis `GET /health` et `POST /api/auth/register` | `/health` doit signaler l'indisponibilité | `/health` → 200 `{"status":"ok"}` ; inscription → 500 | **Anomalie ANO-003** |
+| TC-SEC-10 | Santé du service avec base arrêtée | — | `docker compose stop db`, puis `GET /health` et `POST /api/auth/register` | `/health` doit signaler l'indisponibilité | Lors de la campagne : `/health` → 200 `{"status":"ok"}` ; inscription → 500 | **Anomalie ANO-003 — corrigée le 31/12/2026** : `/health` → 503 `{"status":"error","database":"down"}`, testé par `backend/tests/test_health.py` |
 
 ## 5. V2 — Buteurs et passeurs
 
@@ -192,4 +192,8 @@ Les cas marqués « automatisé » sont rejoués à chaque pipeline ; les autres
 rejoués manuellement à chaque campagne. Les anomalies ANO-001, ANO-002, ANO-004
 et ANO-005 sont couvertes par des tests `xfail(strict=True)` : elles restent
 visibles dans le rapport Allure sans faire échouer la CI, la correction étant
-hors périmètre du projet. ANO-003 est vérifiée manuellement (base arrêtée).
+hors périmètre du projet. ANO-003, vérifiée manuellement (base arrêtée) lors de
+la campagne, a été **corrigée le 31/12/2026** : `/health` interroge désormais la
+base et renvoie `503` si elle est indisponible (tests
+`backend/tests/test_health.py`). Les compteurs ci-dessus restent la photo de la
+campagne finale du 25/11/2026.

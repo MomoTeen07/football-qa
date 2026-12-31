@@ -6,7 +6,7 @@
 | Version | V1 : commit `a0ea6e6` — V2/V3 : `3ba1ec9` (tag `v3.0`) |
 | Environnement | Docker local (`API :8001`, `UI :5174`, PostgreSQL 16) |
 | Date | 13/11/2026 (ANO-001 à 004), 21/11/2026 (ANO-005, données réelles) |
-| Anomalies ouvertes | 5 (0 bloquante, 2 majeures, 3 moyennes, 0 mineure) |
+| Anomalies | 5 détectées : **4 ouvertes** (0 bloquante, 1 majeure, 3 moyennes, 0 mineure) et **1 corrigée** (ANO-003, le 31/12/2026) |
 
 Chaque anomalie est reproductible avec les commandes fournies : aucune ne
 dépend d'un état antérieur de la base. Toutes ont été constatées sur
@@ -18,13 +18,14 @@ l'application réellement démarrée, pas sur un mock.
 |---|---|---|---|---|---|
 | ANO-001 | L'API accepte un favori dont l'équipe n'existe pas | Majeure | Haute | Ouverte | TC-SEC-08, `xfail` `test_unknown_team_cannot_be_added_as_favorite` |
 | ANO-002 | `team_crest` accepte n'importe quel schéma d'URL | Moyenne | Moyenne | Ouverte | TC-SEC-09, `xfail` `test_crest_url_scheme_is_restricted` |
-| ANO-003 | `/health` renvoie 200 alors que la base est arrêtée | Majeure | Haute | Ouverte | TC-SEC-10 |
+| ANO-003 | `/health` renvoie 200 alors que la base est arrêtée | Majeure | Haute | **Corrigée** (31/12/2026) | TC-SEC-10, tests `test_health.py` |
 | ANO-004 | Aucune limitation des tentatives de connexion | Moyenne | Haute | Ouverte | TC-SEC-05, `xfail` `test_repeated_failed_logins_are_throttled` |
 | ANO-005 | En données réelles, une équipe inconnue renvoie 502 au lieu de 404 | Moyenne | Moyenne | Ouverte | TC-V3-09, `xfail` `test_unknown_team_returns_404` |
 
-> **Statut « Ouverte »** : les anomalies sont documentées, non corrigées. La
+> **Statut « Ouverte »** : les anomalies restantes sont documentées, non corrigées. La
 > correction est hors périmètre du projet final ; elles sont conservées comme
 > preuve de la démarche QA et comme support de démonstration en soutenance.
+> **ANO-003** a été corrigée après la campagne (voir le détail plus bas).
 
 ---
 
@@ -179,7 +180,7 @@ et les URL relatives.
 | Type | Supervision / disponibilité |
 | Composant | `GET /health` — `backend/app/main.py` |
 | Détectée par | TC-SEC-10 et session exploratoire EX-01 |
-| Statut | Ouverte |
+| Statut | **Corrigée** le 31/12/2026 |
 
 ### Contexte
 
@@ -226,7 +227,20 @@ et conteneur backend signalé *unhealthy* par Docker.
 - En CI, un test pourrait démarrer sur une application « saine » mais inutilisable
   et produire des échecs difficiles à diagnostiquer.
 
-### Correction proposée (non appliquée)
+### Correction appliquée (31/12/2026)
+
+- **Code** : `backend/app/main.py` — `/health` exécute `SELECT 1` via
+  `engine.connect()` et renvoie `200 {"status": "ok", "database": "up"}` ou
+  `503 {"status": "error", "database": "down"}` sur `SQLAlchemyError`.
+- **Conséquence** : le `healthcheck` Docker Compose utilise `/health` ; quand la
+  base est arrêtée, le backend devient donc *unhealthy*.
+- **Tests de non-régression** : `backend/tests/test_health.py`
+  (`test_health_returns_200_when_database_is_up`,
+  `test_health_returns_503_when_database_is_down`).
+- **Vérification live** : base arrêtée → `/health` renvoie `503`, backend
+  *unhealthy* ; base redémarrée → `200 {"status": "ok", "database": "up"}`.
+
+### Correction proposée (historique, appliquée)
 
 Exécuter `SELECT 1` via la session SQLAlchemy dans `/health` et renvoyer `503`
 en cas d'échec. Conserver une route `/health/live` séparée (liveness) si un

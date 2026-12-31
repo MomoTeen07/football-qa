@@ -8,10 +8,10 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Licence](https://img.shields.io/badge/Licence-MIT-3DA639)
 
-> **Statut : V3 terminée — campagne finale close.**
-> **222 vérifications passantes + 4 `xfail`**, **59 cas manuels** (54 conformes,
-> 5 anomalies), **18/18 endpoints**, **25/25 exigences** tracées, campagne
-> Squash **54 `SUCCESS` / 5 `FAILURE`**, pipeline vert.
+> **Statut : V3 terminée — campagne finale close ; ANO-003 corrigée le 31/12/2026.**
+> **224 vérifications passantes + 4 `xfail`**, **59 cas manuels** (54 conformes,
+> 5 anomalies dont 1 corrigée depuis), **18/18 endpoints**, **25/25 exigences** tracées,
+> campagne Squash **54 `SUCCESS` / 5 `FAILURE`** (photo du 25/11), pipeline vert.
 > Détail : [`docs/CAMPAIGN_REPORT.md`](docs/CAMPAIGN_REPORT.md).
 
 ---
@@ -24,8 +24,9 @@ Ce dépôt contient **deux choses** :
 2. la **campagne de test** qui l'accompagne — plan, cas manuels, automatisation API et UI,
    rapports d'anomalies, traçabilité.
 
-L'application est **volontairement non corrigée** : les anomalies trouvées sont conservées,
-documentées et rejouées par des tests `xfail` stricts. L'objectif n'est pas de livrer un produit,
+L'application est **volontairement non corrigée** pour l'essentiel : les anomalies trouvées sont conservées,
+documentées et rejouées par des tests `xfail` stricts — sauf **ANO-003** (`/health`),
+corrigée le 31/12/2026 avec des tests de non-régression. L'objectif n'est pas de livrer un produit,
 c'est de démontrer une **démarche de test complète** — de l'analyse de risques à la synthèse de campagne.
 
 ## Choix de l'application
@@ -62,8 +63,8 @@ Le choix a été **soumis au formateur et validé avant le début des travaux**.
 | --- | --- |
 | Cas manuels exécutés | **59** (36 V1 + 14 V2 + 9 V3) |
 | Cas conformes | **54** (91,5 %), 5 anomalies documentées |
-| Vérifications automatisées | **222 passantes + 4 `xfail`** (19 backend, 100 API, 27 UI, 76 assertions Postman) |
-| Anomalies documentées | **5** (`ANO-001` à `ANO-005`) : 2 majeures, 3 moyennes |
+| Vérifications automatisées | **224 passantes + 4 `xfail`** (21 backend, 100 API, 27 UI, 76 assertions Postman) |
+| Anomalies documentées | **5** (`ANO-001` à `ANO-005`) : 2 majeures, 3 moyennes — **ANO-003 corrigée** le 31/12/2026 |
 | Endpoints couverts | **18 / 18** |
 | Exigences tracées | **25 / 25** |
 | Risques critiques (≥ 6) couverts | **6 / 6** |

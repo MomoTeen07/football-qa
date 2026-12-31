@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+
 from app.core.config import settings
+from app.db.database import engine
 from app.api import auth, users, favorites, football
 
 app = FastAPI(title="Football QA API", version="1.0.0")
@@ -19,4 +24,12 @@ app.include_router(football.router)
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "error", "database": "down"},
+        )
+    return {"status": "ok", "database": "up"}

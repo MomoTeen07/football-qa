@@ -6,6 +6,17 @@ versionnage sémantique.
 
 ## [Non publié]
 
+### Corrigé — ANO-003 : `/health` interroge désormais la base (31/12/2026)
+
+- `GET /health` exécute `SELECT 1` via SQLAlchemy : `200 {"status":"ok","database":"up"}`
+  quand la base répond, `503 {"status":"error","database":"down"}` sur
+  `SQLAlchemyError`. Le `healthcheck` Docker Compose devient donc *unhealthy*
+  lorsque PostgreSQL est arrêté.
+- Tests de non-régression : `backend/tests/test_health.py` (2 cas).
+- Documentation alignée : `docs/ANOMALIES.md`, `docs/TEST_CASES.md`,
+  `docs/TRACEABILITY.md`, `docs/CAMPAIGN_REPORT.md`, `README.md`. La campagne
+  Squash reste la photo historique du 25/11 (`54 SUCCESS / 5 FAILURE`).
+
 ### Modifié — arborescence Squash fonctionnelle et renommages de cas (20/12/2026)
 
 - **Arborescence Squash TM** : les 5 dossiers plats deviennent 4 dossiers racine
